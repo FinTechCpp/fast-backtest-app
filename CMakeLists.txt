@@ -171,7 +171,7 @@ if(APPLE)
 endif()
 
 # Check if Qt6 is found (Mandatory)
-find_package(Qt6 COMPONENTS Core Widgets Charts Network REQUIRED)
+find_package(Qt6 COMPONENTS Core Widgets Charts Network HttpServer REQUIRED)
 
 # Embedded Lua runtime (no external installation required on end-user machines)
 include(FetchContent)

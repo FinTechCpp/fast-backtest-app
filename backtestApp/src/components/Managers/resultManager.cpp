@@ -2,6 +2,7 @@
 #include "ui/views/statsView.h"
 #include "ui/views/tradesView.h"
 #include "ui/views/chartView.h"
+#include "ui/views/aiView.h"
 #include "ui/views/Stats/HistogramWidget.h"
 #include <QDebug>
 #include <QTime>
@@ -16,6 +17,7 @@ ResultManager::ResultManager(QWidget* parent) : QWidget(parent)
     m_statsView = nullptr;
     m_tradesView = nullptr;
     m_chartView = nullptr;
+    m_aiView = nullptr;
     
     // Build the interface in the constructor
     setupUI();
@@ -145,9 +147,10 @@ void ResultManager::setupViews()
     m_statsView = new StatsView(this);
     m_tradesView = new TradesView(this);
     m_chartView = new ChartView(this);
+    m_aiView = new AIView(this);
     
     // Check that the views were created
-    if (!m_statsView || !m_tradesView || !m_chartView) {
+    if (!m_statsView || !m_tradesView || !m_chartView || !m_aiView) {
         qCritical() << "Error while creating views";
         return;
     }
@@ -156,11 +159,13 @@ void ResultManager::setupViews()
     m_tabWidget->addTab(m_statsView, "📊 Statistics");
     m_tabWidget->addTab(m_tradesView, "📋 Trades");
     m_tabWidget->addTab(m_chartView, "📈 Charts");
+    m_tabWidget->addTab(m_aiView, "🤖 IA");
     
     // Add to the map for easy access
     m_views["stats"] = m_statsView;
     m_views["trades"] = m_tradesView;
     m_views["chart"] = m_chartView;
+    m_views["ai"] = m_aiView;
 }
 
 void ResultManager::setupConnections()

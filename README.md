@@ -59,6 +59,14 @@ If you enable optional Lua scripting for a strategy, see the mini user documenta
 - [Lua script mini documentation](LUA_SCRIPT_DOC.md)
 
 
+### AI analysis with Claude (tab "IA")
+
+The **IA** results tab lets Claude analyse the last backtest (metrics, configuration, trades, equity curve, prices) and write a critical report with improvement ideas; follow-up questions are supported.
+
+- The app runs a local **MCP server** (Model Context Protocol, Streamable HTTP on `http://127.0.0.1:47821/mcp`, loopback only, protected by a bearer token) exposing read-only tools: `get_backtest_overview`, `get_performance_metrics`, `get_strategy_config`, `get_trades`, `get_trade_breakdown`, `get_trade_statistics`, `get_equity_curve`, `get_periodic_returns`, `get_price_data`.
+- The analysis runs in **your own [Claude Code](https://claude.com/claude-code)** installation, signed in with your Claude account (Pro/Max subscription): the `claude` command is detected automatically (standalone install, or the Claude Code binary bundled with Claude Desktop or the VS Code extension, already signed in with the same account). If it is not signed in, click *Sign in to Claude* in the tab (runs `claude auth login`). The application never handles your credentials. Note: the Claude Desktop application itself (`claude-desktop`) cannot be driven by another program; only its bundled Claude Code can.
+- *Use with another client* copies a ready-to-use configuration for Claude Code (`claude mcp add …`) or Claude Desktop (through `mcp-remote`), so you can also explore the backtest from those apps while Fast Backtest App is open.
+
 # Installation for developers
 
 ### 1. Clone the repository
@@ -84,7 +92,7 @@ This guide explains how to build, run, and debug the fast-backtest-app project s
 
 - CMake 3.14 or higher
 - GCC/G++ with C++20 support
-- Qt6.8.3 (Core, Widgets, Charts, Network)
+- Qt6.8.3 (Core, Widgets, Charts, Network, HttpServer — select "Qt HTTP Server" and "Qt WebSockets" in the Qt installer)
 - VS Code (for debugging)
 - VS Code Extensions: C/C++, CMake Tools
 

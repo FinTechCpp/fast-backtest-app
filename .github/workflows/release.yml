@@ -152,7 +152,7 @@ jobs:
         host: windows
         target: desktop
         arch: win64_msvc2022_64
-        modules: qtcharts
+        modules: qtcharts qthttpserver qtwebsockets
         dir: 'C:\Qt'    # Installation in persistent directory to enable caching
         cache: false    # Disable github cache
         install-deps: true
@@ -329,7 +329,7 @@ jobs:
         host: mac
         target: desktop
         arch: clang_64
-        modules: qtcharts
+        modules: qtcharts qthttpserver qtwebsockets
         cache: true
 
     - name: Verify Qt installation
@@ -488,7 +488,7 @@ jobs:
 
     - name: Install Qt 6.8.3 with aqtinstall
       run: |
-        python3 -m aqt install-qt linux desktop 6.8.3 linux_gcc_64 -m qtcharts --outputdir ${{ github.workspace }}/Qt
+        python3 -m aqt install-qt linux desktop 6.8.3 linux_gcc_64 -m qtcharts qthttpserver qtwebsockets --outputdir ${{ github.workspace }}/Qt
         
         # Set environment variables for subsequent steps
         echo "Qt6_DIR=${{ github.workspace }}/Qt/6.8.3/gcc_64/lib/cmake/Qt6" >> $GITHUB_ENV
@@ -554,6 +554,8 @@ jobs:
         cp -v "$QT_LIB_PATH/libQt6Widgets.so.6" "$DIST_DIR/lib/"
         cp -v "$QT_LIB_PATH/libQt6Charts.so.6" "$DIST_DIR/lib/"
         cp -v "$QT_LIB_PATH/libQt6Network.so.6" "$DIST_DIR/lib/"
+        cp -v "$QT_LIB_PATH/libQt6HttpServer.so.6" "$DIST_DIR/lib/"
+        cp -v "$QT_LIB_PATH/libQt6WebSockets.so.6" "$DIST_DIR/lib/"
         cp -v "$QT_LIB_PATH/libQt6DBus.so.6" "$DIST_DIR/lib/"
         cp -v "$QT_LIB_PATH/libQt6OpenGL.so.6" "$DIST_DIR/lib/"
         cp -v "$QT_LIB_PATH/libQt6OpenGLWidgets.so.6" "$DIST_DIR/lib/"

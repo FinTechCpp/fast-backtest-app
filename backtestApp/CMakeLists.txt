@@ -1,5 +1,5 @@
 # Find necessary packages for Qt6
-find_package(Qt6 COMPONENTS Core Widgets Charts Network REQUIRED)
+find_package(Qt6 COMPONENTS Core Widgets Charts Network HttpServer REQUIRED)
 
 # Enable the Qt meta-object compiler (moc)
 set(CMAKE_AUTOMOC ON)
@@ -60,6 +60,7 @@ target_link_libraries(backtestapp
         Qt6::Widgets
         Qt6::Charts
         Qt6::Network
+        Qt6::HttpServer
         backtestEngine
         strategies
         chartdirector
@@ -97,6 +98,9 @@ if(WIN32 OR CMAKE_CROSSCOMPILING)
                 Qt6Gui.dll
                 Qt6Widgets.dll
                 Qt6Charts.dll
+                Qt6Network.dll
+                Qt6HttpServer.dll
+                Qt6WebSockets.dll
             )
             
             foreach(DLL ${QT_DLLS})

@@ -12,6 +12,7 @@
 class StatsView;
 class TradesView;
 class ChartView;
+class AIView;
 class QTimer;
 struct BacktestResults;  
 
@@ -54,6 +55,7 @@ private:
     StatsView* m_statsView;
     TradesView* m_tradesView;
     ChartView* m_chartView;
+    AIView* m_aiView;
     
     // Map for easy access to views
     QMap<QString, BaseView*> m_views;
